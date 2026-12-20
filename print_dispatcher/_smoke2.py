@@ -1,0 +1,11 @@
+﻿import os, service, db, json
+db.DB_PATH = db.Path('test_smoke2.db')
+if db.DB_PATH.exists(): db.DB_PATH.unlink()
+service.init()
+r = service.import_orders_csv('S1', 'code;model;minutes\nJ1;Корпус;45\nJ2;Крепление;30\n', actor='Начальник смены', filename='input.csv', command_id='cmd1')
+p = service.rebuild_plan('S1', actor='Лаборант', version='v1', command_id='cmd2')
+s = service.start_order('J1', actor='Лаборант', command_id='cmd3')
+d = service.add_downtime(shift_code='S1', printer_code='B', from_min=0, to_min=60, reason='maintenance', actor='Начальник смены', command_id='cmd4', apply_rebuild=True, version='v1')
+print('downtime ok', d['ok'])
+print('plan ok', d['plan']['ok'])
+print([(a['order_code'],a['printer'],a['start_min'],a['end_min']) for a in d['plan']['assignments']])

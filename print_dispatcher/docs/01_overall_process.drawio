@@ -1,0 +1,45 @@
+<mxfile host="app.diagrams.net" modified="2026-12-18T00:00:00.000Z" agent="OpenCode" version="24.7.17">
+  <diagram id="overall" name="01_Overall">
+    <mxGraphModel dx="1200" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="1300" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="t" value="1. Общий процесс A → B → C (сквозной цикл)" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=20;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="260" y="20" width="650" height="40" as="geometry"/></mxCell>
+        <mxCell id="s" value="Старт" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="520" y="80" width="120" height="50" as="geometry"/></mxCell>
+        <mxCell id="a1" value="A: Создать заявку&#xa;(модель, тираж, мин/копия, дедлайн)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="455" y="160" width="250" height="60" as="geometry"/></mxCell>
+        <mxCell id="a2" value="A: Отправить дело в B&#xa;(commandId, caseId)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="455" y="250" width="250" height="55" as="geometry"/></mxCell>
+        <mxCell id="b1" value="B: Получить заявку и проверить данные" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1"><mxGeometry x="455" y="335" width="250" height="50" as="geometry"/></mxCell>
+        <mxCell id="d1" value="Данные&#xa;корректны?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1"><mxGeometry x="500" y="415" width="160" height="90" as="geometry"/></mxCell>
+        <mxCell id="b2" value="B: Вернуть на правку&#xa;(причина, expected_version)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1"><mxGeometry x="760" y="430" width="230" height="60" as="geometry"/></mxCell>
+        <mxCell id="a3" value="A: Исправить и отправить&#xa;новую редакцию (version+1)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="765" y="315" width="230" height="60" as="geometry"/></mxCell>
+        <mxCell id="b3" value="B: Принять заявку&#xa;Создать заказы по тиражу" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1"><mxGeometry x="455" y="545" width="250" height="60" as="geometry"/></mxCell>
+        <mxCell id="b4" value="B: Назначить в план смены (F-04/F-05)&#xa;Старт / завершение печати" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1"><mxGeometry x="440" y="640" width="280" height="60" as="geometry"/></mxCell>
+        <mxCell id="c1" value="C: Проверка качества (F-10)&#xa;замер, допуск, расчёт отклонения" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1"><mxGeometry x="445" y="735" width="270" height="60" as="geometry"/></mxCell>
+        <mxCell id="d2" value="Годна?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1"><mxGeometry x="510" y="830" width="140" height="80" as="geometry"/></mxCell>
+        <mxCell id="c2" value="C: PASS&#xa;копия годна" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1"><mxGeometry x="250" y="845" width="190" height="55" as="geometry"/></mxCell>
+        <mxCell id="c3" value="C: FAIL + заказ на повтор&#xa;(та же копия, attempt+1)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1"><mxGeometry x="720" y="845" width="220" height="55" as="geometry"/></mxCell>
+        <mxCell id="b5" value="B: Получить результат / перепланировать&#xa;История и статусы обновлены" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1"><mxGeometry x="445" y="945" width="270" height="60" as="geometry"/></mxCell>
+        <mxCell id="a4" value="A: Видит итог, причину, сроки" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="465" y="1040" width="230" height="50" as="geometry"/></mxCell>
+        <mxCell id="e" value="Конец" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="520" y="1125" width="120" height="50" as="geometry"/></mxCell>
+
+        <mxCell id="e1" style="endArrow=block;endFill=1;" edge="1" parent="1" source="s" target="a1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" style="endArrow=block;endFill=1;" edge="1" parent="1" source="a1" target="a2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" style="endArrow=block;endFill=1;" edge="1" parent="1" source="a2" target="b1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" style="endArrow=block;endFill=1;" edge="1" parent="1" source="b1" target="d1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" value="Нет" style="endArrow=block;endFill=1;" edge="1" parent="1" source="d1" target="b2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e6" style="endArrow=block;endFill=1;" edge="1" parent="1" source="b2" target="a3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e7" style="endArrow=block;endFill=1;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="a3" target="b1"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="880" y="290"/><mxPoint x="740" y="290"/><mxPoint x="740" y="360"/></Array></mxGeometry></mxCell>
+        <mxCell id="e8" value="Да" style="endArrow=block;endFill=1;" edge="1" parent="1" source="d1" target="b3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e9" style="endArrow=block;endFill=1;" edge="1" parent="1" source="b3" target="b4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e10" style="endArrow=block;endFill=1;" edge="1" parent="1" source="b4" target="c1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e11" style="endArrow=block;endFill=1;" edge="1" parent="1" source="c1" target="d2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e12" value="Да" style="endArrow=block;endFill=1;" edge="1" parent="1" source="d2" target="c2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e13" value="Нет" style="endArrow=block;endFill=1;" edge="1" parent="1" source="d2" target="c3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e14" style="endArrow=block;endFill=1;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="c2" target="b5"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="345" y="975"/></Array></mxGeometry></mxCell>
+        <mxCell id="e15" style="endArrow=block;endFill=1;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="c3" target="b5"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="830" y="975"/></Array></mxGeometry></mxCell>
+        <mxCell id="e16" style="endArrow=block;endFill=1;" edge="1" parent="1" source="b5" target="a4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e17" style="endArrow=block;endFill=1;" edge="1" parent="1" source="a4" target="e"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

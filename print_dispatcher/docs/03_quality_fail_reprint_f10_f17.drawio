@@ -1,0 +1,41 @@
+<mxfile host="app.diagrams.net" modified="2026-12-18T00:00:00.000Z" agent="OpenCode" version="24.7.17">
+  <diagram id="quality" name="03_Quality">
+    <mxGraphModel dx="1200" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="t" value="3. Контроль качества и повторная печать (F-10, F-16, F-17)" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=20;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="220" y="20" width="760" height="40" as="geometry"/></mxCell>
+        <mxCell id="s" value="Старт: заказ напечатан&#xa;и ждёт проверки" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="500" y="80" width="180" height="60" as="geometry"/></mxCell>
+        <mxCell id="p1" value="C открывает заказ (C1)&#xa;выбирает конкретную копию" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1"><mxGeometry x="460" y="170" width="260" height="60" as="geometry"/></mxCell>
+        <mxCell id="p2" value="Вводит параметры контроля (C2):&#xa;эталон, замер, допуск, тип дефекта, причина, фото" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1"><mxGeometry x="430" y="260" width="320" height="65" as="geometry"/></mxCell>
+        <mxCell id="p3" value="Система вычисляет отклонение = |замер − эталон|&#xa;PASS если отклонение ≤ допуск, иначе FAIL (F-10)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="420" y="355" width="340" height="65" as="geometry"/></mxCell>
+        <mxCell id="d1" value="Результат&#xa;PASS?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1"><mxGeometry x="520" y="455" width="140" height="100" as="geometry"/></mxCell>
+        <mxCell id="p4" value="Сохранить запись quality_record (result=pass)&#xa;Заказ = quality_pass" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="170" y="475" width="280" height="60" as="geometry"/></mxCell>
+        <mxCell id="d2" value="Все копии&#xa;дела&#xa;годны?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1"><mxGeometry x="240" y="575" width="140" height="100" as="geometry"/></mxCell>
+        <mxCell id="p5" value="Дело = quality_done&#xa;(готово)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="200" y="715" width="220" height="55" as="geometry"/></mxCell>
+        <mxCell id="p6" value="Дело остаётся в работе&#xa;(ждёт остальные копии)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1"><mxGeometry x="20" y="600" width="180" height="60" as="geometry"/></mxCell>
+        <mxCell id="p7" value="Сохранить запись quality_record (result=fail)&#xa;Заказ = quality_fail" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1"><mxGeometry x="730" y="475" width="290" height="60" as="geometry"/></mxCell>
+        <mxCell id="p8" value="Создать новый заказ на повтор&#xa;ТОЙ ЖЕ копии (copy_no тот же)&#xa;attempt_no = previous + 1 (F-16/F-17)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1"><mxGeometry x="730" y="575" width="300" height="75" as="geometry"/></mxCell>
+        <mxCell id="p9" value="Дело = in_rework&#xa;новый заказ доступен для планирования B" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1"><mxGeometry x="730" y="690" width="300" height="60" as="geometry"/></mxCell>
+        <mxCell id="p10" value="Записать событие в history_log" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="470" y="805" width="240" height="50" as="geometry"/></mxCell>
+        <mxCell id="e" value="Конец" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="530" y="890" width="120" height="50" as="geometry"/></mxCell>
+
+        <mxCell id="l1" style="endArrow=block;endFill=1;" edge="1" parent="1" source="s" target="p1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="l2" style="endArrow=block;endFill=1;" edge="1" parent="1" source="p1" target="p2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="l3" style="endArrow=block;endFill=1;" edge="1" parent="1" source="p2" target="p3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="l4" style="endArrow=block;endFill=1;" edge="1" parent="1" source="p3" target="d1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="l5" value="Да" style="endArrow=block;endFill=1;" edge="1" parent="1" source="d1" target="p4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="l6" value="Нет (FAIL)" style="endArrow=block;endFill=1;" edge="1" parent="1" source="d1" target="p7"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="l7" style="endArrow=block;endFill=1;" edge="1" parent="1" source="p4" target="d2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="l8" value="Да" style="endArrow=block;endFill=1;" edge="1" parent="1" source="d2" target="p5"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="l9" value="Нет" style="endArrow=block;endFill=1;" edge="1" parent="1" source="d2" target="p6"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="l10" style="endArrow=block;endFill=1;" edge="1" parent="1" source="p7" target="p8"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="l11" style="endArrow=block;endFill=1;" edge="1" parent="1" source="p8" target="p9"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="l12" style="endArrow=block;endFill=1;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="p5" target="p10"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="310" y="830"/></Array></mxGeometry></mxCell>
+        <mxCell id="l13" style="endArrow=block;endFill=1;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="p6" target="p10"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="110" y="830"/></Array></mxGeometry></mxCell>
+        <mxCell id="l14" style="endArrow=block;endFill=1;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="p9" target="p10"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="880" y="830"/></Array></mxGeometry></mxCell>
+        <mxCell id="l15" style="endArrow=block;endFill=1;" edge="1" parent="1" source="p10" target="e"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

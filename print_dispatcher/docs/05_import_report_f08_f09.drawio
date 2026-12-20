@@ -1,0 +1,53 @@
+<mxfile host="app.diagrams.net" modified="2026-12-18T00:00:00.000Z" agent="OpenCode" version="24.7.17">
+  <diagram id="import" name="05_Import_Report">
+    <mxGraphModel dx="1300" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="t" value="5. Импорт CSV (F-08) и отчёт/экспорт (F-09)" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=20;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="300" y="20" width="760" height="40" as="geometry"/></mxCell>
+
+        <!-- Left branch: Import -->
+        <mxCell id="ls" value="Импорт CSV (F-08)" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=14;fontStyle=1;fontColor=#b85450;" vertex="1" parent="1"><mxGeometry x="170" y="75" width="220" height="30" as="geometry"/></mxCell>
+        <mxCell id="s1" value="Старт: B выбирает&#xa;файл CSV" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="210" y="110" width="160" height="60" as="geometry"/></mxCell>
+        <mxCell id="i1" value="API: проверка роли (dispatcher)&#xa;прочитать файл" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1"><mxGeometry x="170" y="200" width="240" height="60" as="geometry"/></mxCell>
+        <mxCell id="i2" value="Разобрать CSV, проверить каждую строку&#xa;(внешний ID, материал, минуты, тираж, дедлайн)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1"><mxGeometry x="150" y="290" width="280" height="65" as="geometry"/></mxCell>
+        <mxCell id="d1" value="Есть&#xa;ошибки?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1"><mxGeometry x="225" y="385" width="130" height="90" as="geometry"/></mxCell>
+        <mxCell id="i3" value="Ничего не применять&#xa;(все-или-ничего / rollback)&#xa;Сформировать отчёт об ошибках" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1"><mxGeometry x="20" y="500" width="240" height="70" as="geometry"/></mxCell>
+        <mxCell id="i4" value="В транзакции: создать дела/заказы&#xa;(все строки атомарно)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="330" y="505" width="240" height="60" as="geometry"/></mxCell>
+        <mxCell id="d2" value="Сбой/ошибка&#xa;внутри&#xa;транзакции?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1"><mxGeometry x="385" y="600" width="130" height="100" as="geometry"/></mxCell>
+        <mxCell id="i5" value="Rollback: БД не меняется&#xa;Вернуть ошибку" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1"><mxGeometry x="560" y="620" width="200" height="60" as="geometry"/></mxCell>
+        <mxCell id="i6" value="Commit: сохранить import_log&#xa;(успех, создано N)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="330" y="740" width="240" height="60" as="geometry"/></mxCell>
+        <mxCell id="e1" value="Конец: показать&#xa;итог импорта в B1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="200" y="840" width="170" height="60" as="geometry"/></mxCell>
+
+        <!-- Right branch: Report -->
+        <mxCell id="rs" value="Отчёт / экспорт (F-09)" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=14;fontStyle=1;fontColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="940" y="75" width="220" height="30" as="geometry"/></mxCell>
+        <mxCell id="s2" value="Старт: B/C открывает&#xa;экран отчёта" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="970" y="110" width="170" height="60" as="geometry"/></mxCell>
+        <mxCell id="r1" value="Задать фильтры:&#xa;смена, принтер, статус, материал" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="930" y="205" width="250" height="60" as="geometry"/></mxCell>
+        <mxCell id="r2" value="Сервис строит snapshot по БД&#xa;(read-only, не меняет данные)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="930" y="300" width="250" height="60" as="geometry"/></mxCell>
+        <mxCell id="r3" value="Рассчитать метрики:&#xa;load_minutes, idle_minutes,&#xa;risk_count, completed/total, progress" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="920" y="395" width="270" height="75" as="geometry"/></mxCell>
+        <mxCell id="r4" value="Показать сводку на экране&#xa;(B3/C4) + экспорт CSV/JSON" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="930" y="505" width="250" height="60" as="geometry"/></mxCell>
+        <mxCell id="e2" value="Конец: отчёт сохранён&#xa;(plan_vs_fact.csv/json)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="970" y="605" width="170" height="60" as="geometry"/></mxCell>
+
+        <!-- Import edges -->
+        <mxCell id="il1" style="endArrow=block;endFill=1;" edge="1" parent="1" source="s1" target="i1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="il2" style="endArrow=block;endFill=1;" edge="1" parent="1" source="i1" target="i2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="il3" style="endArrow=block;endFill=1;" edge="1" parent="1" source="i2" target="d1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="il4" value="Да" style="endArrow=block;endFill=1;" edge="1" parent="1" source="d1" target="i3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="il5" value="Нет" style="endArrow=block;endFill=1;" edge="1" parent="1" source="d1" target="i4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="il6" style="endArrow=block;endFill=1;" edge="1" parent="1" source="i4" target="d2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="il7" value="Да" style="endArrow=block;endFill=1;" edge="1" parent="1" source="d2" target="i5"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="il8" value="Нет" style="endArrow=block;endFill=1;" edge="1" parent="1" source="d2" target="i6"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="il9" style="endArrow=block;endFill=1;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="i3" target="e1"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="140" y="870"/></Array></mxGeometry></mxCell>
+        <mxCell id="il10" style="endArrow=block;endFill=1;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="i5" target="e1"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="660" y="870"/></Array></mxGeometry></mxCell>
+        <mxCell id="il11" style="endArrow=block;endFill=1;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="i6" target="e1"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="450" y="870"/></Array></mxGeometry></mxCell>
+
+        <!-- Report edges -->
+        <mxCell id="rl1" style="endArrow=block;endFill=1;" edge="1" parent="1" source="s2" target="r1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="rl2" style="endArrow=block;endFill=1;" edge="1" parent="1" source="r1" target="r2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="rl3" style="endArrow=block;endFill=1;" edge="1" parent="1" source="r2" target="r3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="rl4" style="endArrow=block;endFill=1;" edge="1" parent="1" source="r3" target="r4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="rl5" style="endArrow=block;endFill=1;" edge="1" parent="1" source="r4" target="e2"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

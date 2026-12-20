@@ -1,0 +1,13 @@
+@echo off
+chcp 65001 >nul
+cd /d "%~dp0"
+echo Starting Print Dispatch API...
+start "PrintDispatch API" cmd /k python server.py
+timeout /t 2 /nobreak >nul
+echo Starting Client A (Bureau)...
+start "Client A - Bureau" cmd /k python app_a.py
+echo Starting Client B (Dispatcher)...
+start "Client B - Dispatcher" cmd /k python app_b.py
+echo Starting Client C (Quality)...
+start "Client C - Quality" cmd /k python app_c.py
+echo All components launched.
